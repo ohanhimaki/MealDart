@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MealDart</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-area" aria-labelledby="app-title">
+        <div class="brand-row">
+          <p class="kicker">MealDart</p>
+          <div class="status-pill" id="phaseLabel">Pääruoka</div>
+        </div>
+
+        <h1 id="app-title">Heitä tikka, saat ruoan.</h1>
+
+        <div class="dartboard-wrap" aria-live="polite">
+          <div class="dartboard" id="gameWheel">
+            <div class="ring ring-outer"></div>
+            <div class="ring ring-middle"></div>
+            <div class="ring ring-inner"></div>
+            <div class="bullseye"></div>
+            <div class="dart" id="dart">
+              <span class="dart-tip"></span>
+              <span class="dart-body"></span>
+              <span class="dart-flight"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <p class="result-label" id="resultLabel">Valmiina</p>
+          <p class="result-text" id="resultText">Mikä tänään osuu?</p>
+        </div>
+
+        <div class="action-row">
+          <button class="primary-button" id="throwButton" type="button">
+            <span class="button-icon" aria-hidden="true">+</span>
+            <span id="buttonText">Heitä tikka</span>
+          </button>
+          <button class="ghost-button" id="resetButton" type="button">Uusi kierros</button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Arvonnan tiedot">
+        <div>
+          <p class="panel-label">Polku</p>
+          <ol class="choice-path" id="choicePath"></ol>
+        </div>
+
+        <div>
+          <p class="panel-label">Tämän vaiheen vaihtoehdot</p>
+          <div class="option-list" id="optionList"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

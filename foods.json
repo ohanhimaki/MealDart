@@ -1,0 +1,96 @@
+[
+  {
+    "name": "Makaronilaatikko",
+    "weight": 10,
+    "children": [
+      {
+        "name": "Jauheliha",
+        "weight": 10
+      },
+      {
+        "name": "Kana",
+        "weight": 5
+      },
+      {
+        "name": "Kebab",
+        "weight": 2
+      }
+    ]
+  },
+  {
+    "name": "Pinaattikeitto",
+    "weight": 2
+  },
+  {
+    "name": "Tortillat",
+    "weight": 7,
+    "children": [
+      {
+        "name": "Kana",
+        "weight": 8
+      },
+      {
+        "name": "Nyhtökaura",
+        "weight": 4
+      },
+      {
+        "name": "Papumuhennos",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "name": "Pasta",
+    "weight": 8,
+    "children": [
+      {
+        "name": "Tomaatti-mozzarella",
+        "weight": 6
+      },
+      {
+        "name": "Tonnikala",
+        "weight": 4
+      },
+      {
+        "name": "Carbonara",
+        "weight": 3
+      }
+    ]
+  },
+  {
+    "name": "Riisikulho",
+    "weight": 5,
+    "children": [
+      {
+        "name": "Teriyaki-kana",
+        "weight": 6
+      },
+      {
+        "name": "Tofu",
+        "weight": 4
+      },
+      {
+        "name": "Lohi",
+        "weight": 3
+      }
+    ]
+  },
+  {
+    "name": "Uuniperunat",
+    "weight": 4,
+    "children": [
+      {
+        "name": "Katkarapu",
+        "weight": 5
+      },
+      {
+        "name": "Kinkku",
+        "weight": 5
+      },
+      {
+        "name": "Kasvistäyte",
+        "weight": 3
+      }
+    ]
+  }
+]
