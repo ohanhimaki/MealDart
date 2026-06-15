@@ -14,33 +14,26 @@
           <div class="status-pill" id="phaseLabel">Pääruoka</div>
         </div>
 
-        <h1 id="app-title">Heitä tikka, saat ruoan.</h1>
+        <h1 id="app-title">Arvontakone valitsee ruoan.</h1>
 
-        <div class="dartboard-wrap" aria-live="polite">
-          <div class="dartboard" id="gameWheel">
-            <div class="ring ring-outer"></div>
-            <div class="ring ring-middle"></div>
-            <div class="ring ring-inner"></div>
-            <div class="bullseye"></div>
-            <div class="dart" id="dart">
-              <span class="dart-tip"></span>
-              <span class="dart-body"></span>
-              <span class="dart-flight"></span>
-            </div>
+        <div class="aim-arena" id="arena" aria-live="polite">
+          <div class="target-track" id="targetTrack"></div>
+          <div class="target-marker" id="targetMarker" aria-hidden="true">
+            <span></span>
           </div>
         </div>
 
         <div class="result-panel">
           <p class="result-label" id="resultLabel">Valmiina</p>
-          <p class="result-text" id="resultText">Mikä tänään osuu?</p>
+          <p class="result-text" id="resultText">Käynnistä arvontakone.</p>
         </div>
 
         <div class="action-row">
-          <button class="primary-button" id="throwButton" type="button">
-            <span class="button-icon" aria-hidden="true">+</span>
-            <span id="buttonText">Heitä tikka</span>
+          <button class="primary-button" id="playButton" type="button">
+            <span class="button-icon" aria-hidden="true">▶</span>
+            <span id="buttonText">Käynnistä arvonta</span>
           </button>
-          <button class="ghost-button" id="resetButton" type="button">Uusi kierros</button>
+          <button class="ghost-button" id="resetButton" type="button">Tyhjennä istunto</button>
         </div>
       </section>
 
@@ -53,6 +46,20 @@
         <div>
           <p class="panel-label">Tämän vaiheen vaihtoehdot</p>
           <div class="option-list" id="optionList"></div>
+        </div>
+
+        <div>
+          <p class="panel-label">Istunnon ruoat</p>
+          <ol class="meal-list" id="mealList"></ol>
+        </div>
+
+        <div>
+          <div class="panel-heading-row">
+            <p class="panel-label">Ostoslista</p>
+            <button class="copy-button" id="copyButton" type="button" disabled>Kopioi</button>
+          </div>
+          <ul class="ingredient-list" id="ingredientList"></ul>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
         </div>
       </aside>
     </main>

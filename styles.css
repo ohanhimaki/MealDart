@@ -3,13 +3,12 @@
   --bg: #f7f4ee;
   --ink: #1f2933;
   --muted: #667085;
-  --panel: #fffaf1;
   --line: #ded7cc;
   --accent: #d94f30;
-  --accent-strong: #b93225;
   --green: #187064;
   --gold: #e2a83b;
   --blue: #2f6f9f;
+  --panel: rgba(255, 250, 241, 0.9);
   --shadow: 0 24px 80px rgba(31, 41, 51, 0.16);
 }
 
@@ -34,9 +33,9 @@ button {
 
 .app-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
   gap: 24px;
-  width: min(1120px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 32px));
   min-height: 100vh;
   margin: 0 auto;
   padding: 28px 0;
@@ -46,7 +45,8 @@ button {
 .game-area,
 .side-panel {
   border: 1px solid var(--line);
-  background: rgba(255, 250, 241, 0.88);
+  border-radius: 8px;
+  background: var(--panel);
   box-shadow: var(--shadow);
   backdrop-filter: blur(18px);
 }
@@ -57,11 +57,11 @@ button {
   justify-content: space-between;
   min-height: calc(100vh - 56px);
   padding: clamp(22px, 4vw, 48px);
-  border-radius: 8px;
 }
 
 .brand-row,
-.action-row {
+.action-row,
+.panel-heading-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,137 +92,114 @@ button {
 }
 
 h1 {
-  max-width: 760px;
-  margin: 30px 0 12px;
-  font-size: clamp(2.6rem, 7vw, 6.7rem);
+  max-width: 820px;
+  margin: 30px 0 22px;
+  font-size: clamp(2.45rem, 6.7vw, 6.2rem);
   line-height: 0.96;
   letter-spacing: 0;
 }
 
-.dartboard-wrap {
+.aim-arena {
+  position: relative;
+  min-height: 300px;
+  display: grid;
+  align-content: center;
+  padding: 70px 0;
+}
+
+.target-track {
+  display: flex;
+  width: 100%;
+  min-height: 150px;
+  overflow: hidden;
+  border: 12px solid #28323d;
+  border-radius: 8px;
+  background: #fff8e7;
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.45), 0 24px 58px rgba(31, 41, 51, 0.18);
+}
+
+.target-segment {
   display: grid;
   place-items: center;
-  min-height: 330px;
-  padding: 18px 0 24px;
+  min-width: 42px;
+  padding: 12px 8px;
+  background: var(--segment-color);
+  color: white;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.78rem, 1.8vw, 1rem);
+  font-weight: 900;
+  line-height: 1.12;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
 }
 
-.dartboard {
-  position: relative;
-  width: min(56vh, 420px, 78vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    conic-gradient(
-      from -18deg,
-      var(--accent) 0 10%,
-      #fff8e7 10% 20%,
-      var(--green) 20% 30%,
-      #fff8e7 30% 40%,
-      var(--blue) 40% 50%,
-      #fff8e7 50% 60%,
-      var(--gold) 60% 70%,
-      #fff8e7 70% 80%,
-      #28323d 80% 90%,
-      #fff8e7 90% 100%
-    );
-  border: 12px solid #28323d;
-  box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.58), 0 26px 60px rgba(31, 41, 51, 0.2);
-  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+.target-segment:nth-child(even) {
+  box-shadow: inset 12px 0 0 rgba(255, 255, 255, 0.18);
 }
 
-.dartboard.is-spinning {
-  animation: spinBoard 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+.target-segment.is-hit {
+  outline: 5px solid rgba(255, 255, 255, 0.82);
+  outline-offset: -9px;
 }
 
-.ring {
+.target-segment.is-empty {
+  flex: 1;
+  background: #28323d;
+}
+
+.target-marker {
   position: absolute;
-  inset: 13%;
-  border-radius: 50%;
-  border: 2px solid rgba(31, 41, 51, 0.28);
-  pointer-events: none;
-}
-
-.ring-middle {
-  inset: 30%;
-}
-
-.ring-inner {
-  inset: 43%;
-}
-
-.bullseye {
-  position: absolute;
-  inset: 45%;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 7px solid var(--gold);
-  box-shadow: 0 0 0 8px var(--green);
-}
-
-.dart {
-  position: absolute;
-  top: 8%;
-  left: 50%;
-  width: 96px;
-  height: 22px;
-  transform: translate(-10%, -160%) rotate(35deg);
-  opacity: 0;
-  transition: transform 460ms cubic-bezier(0.18, 0.9, 0.25, 1.18), opacity 180ms ease;
-}
-
-.dart.has-landed {
-  opacity: 1;
-  transform: translate(-8%, 54%) rotate(35deg);
-}
-
-.dart-tip,
-.dart-body,
-.dart-flight {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.dart-tip {
+  top: 42px;
+  bottom: 42px;
   left: 0;
   width: 0;
-  height: 0;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-right: 18px solid #202a34;
+  z-index: 2;
+  filter: drop-shadow(0 10px 18px rgba(31, 41, 51, 0.28));
 }
 
-.dart-body {
-  left: 17px;
-  width: 54px;
-  height: 7px;
+.target-marker::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  transform: translateX(-2px);
   border-radius: 999px;
-  background: #202a34;
+  background: #fffaf1;
 }
 
-.dart-flight {
-  right: 0;
-  width: 27px;
-  height: 20px;
+.target-marker span {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  transform: translateX(-50%) rotate(45deg);
+  border: 4px solid #fffaf1;
+  border-radius: 8px 8px 8px 0;
   background: var(--accent);
-  clip-path: polygon(0 50%, 100% 0, 82% 50%, 100% 100%);
+}
+
+.aim-arena.is-aiming .target-marker span {
+  background: var(--gold);
 }
 
 .result-panel {
   min-height: 118px;
-  padding: 20px 0 4px;
+  padding: 16px 0 4px;
 }
 
 .result-text {
   margin: 8px 0 0;
   min-height: 52px;
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(1.7rem, 3.8vw, 2.8rem);
   line-height: 1.08;
   font-weight: 900;
 }
 
 .primary-button,
-.ghost-button {
+.ghost-button,
+.copy-button {
   min-height: 52px;
   border-radius: 8px;
   border: 1px solid transparent;
@@ -236,7 +213,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-width: 190px;
+  min-width: 210px;
   padding: 0 24px;
   background: var(--accent);
   color: white;
@@ -244,13 +221,15 @@ h1 {
 }
 
 .primary-button:hover,
-.ghost-button:hover {
+.ghost-button:hover,
+.copy-button:hover {
   transform: translateY(-1px);
 }
 
-.primary-button:disabled {
-  cursor: wait;
-  opacity: 0.76;
+.primary-button:disabled,
+.copy-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
   transform: none;
 }
 
@@ -261,7 +240,7 @@ h1 {
   height: 22px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
-  font-size: 1.2rem;
+  font-size: 0.86rem;
   line-height: 1;
 }
 
@@ -272,25 +251,36 @@ h1 {
   color: var(--ink);
 }
 
-.side-panel {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 26px;
-  min-height: calc(100vh - 56px);
-  padding: 24px;
-  border-radius: 8px;
+.copy-button {
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--green);
+  color: white;
 }
 
-.choice-path {
+.side-panel {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  min-height: calc(100vh - 56px);
+  padding: 24px;
+  overflow: auto;
+}
+
+.choice-path,
+.meal-list,
+.ingredient-list {
   display: grid;
   gap: 10px;
-  min-height: 48px;
+  min-height: 44px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .choice-path li,
+.meal-list li,
+.ingredient-list li,
 .option-item {
   display: flex;
   justify-content: space-between;
@@ -300,9 +290,17 @@ h1 {
   background: rgba(255, 255, 255, 0.58);
 }
 
-.choice-path li {
-  padding: 12px 14px;
-  font-weight: 800;
+.choice-path li,
+.meal-list li,
+.ingredient-list li {
+  padding: 11px 13px;
+  font-weight: 780;
+  overflow-wrap: anywhere;
+}
+
+.ingredient-list li {
+  display: block;
+  font-weight: 680;
 }
 
 .option-list {
@@ -334,19 +332,15 @@ h1 {
   background: rgba(217, 79, 48, 0.1);
 }
 
-@keyframes spinBoard {
-  from {
-    transform: rotate(0deg) scale(1);
-  }
-  65% {
-    transform: rotate(390deg) scale(1.025);
-  }
-  to {
-    transform: rotate(720deg) scale(1);
-  }
+.copy-status {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 800;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -368,8 +362,23 @@ h1 {
     width: 100%;
   }
 
-  .dartboard-wrap {
-    min-height: 270px;
+  .aim-arena {
+    min-height: 245px;
+    padding: 58px 0;
+  }
+
+  .target-track {
+    min-height: 128px;
+  }
+}
+
+@media (max-width: 540px) {
+  .target-segment {
+    font-size: 0.72rem;
+  }
+
+  .target-track {
+    border-width: 8px;
   }
 }
 

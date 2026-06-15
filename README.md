@@ -2,7 +2,7 @@
 
 **MealDart**
 
-*"Heitä tikka, saat ruoan."*
+*"Arvontakone valitsee ruoan."*
 
 ---
 
@@ -12,7 +12,9 @@ Tee selainpohjainen, GitHub Pagesissa toimiva peli nimeltä **MealDart**, joka a
 
 ### Tavoite
 
-Käyttäjä ei selaa listoja vaan "heittää tikkaa" tai pyöräyttää rulettia. Peli arpoo ensin pääruoan ja tarvittaessa sen alavaihtoehdon.
+Käyttäjä ei selaa listoja vaan käynnistää kevyen arvontakoneen. Peli näyttää painotetun osumapalkin, jossa isomman painon ruoat saavat enemmän tilaa. Osoitin liikkuu vaihtelevalla nopeudella 1–5 sekuntia ja pysähtyy itse. Osuma valitsee ensin pääruoan ja tarvittaessa sen alavaihtoehdon.
+
+Yhdessä istunnossa voi pelata useamman ruoan. Jokaisen valmiin ruoan ainekset kerätään ostoslistaksi, jonka voi kopioida leikepöydälle pelkkinä riveinä.
 
 ### Ruokamalli
 
@@ -25,43 +27,52 @@ Esimerkki:
   {
     "name": "Makaronilaatikko",
     "weight": 10,
+    "ingredients": ["makaroni", "muna", "maito"],
     "children": [
-      { "name": "Kana", "weight": 5 },
-      { "name": "Jauheliha", "weight": 10 },
-      { "name": "Kebab", "weight": 2 }
+      { "name": "Kana", "weight": 5, "ingredients": ["kanasuikale"] },
+      { "name": "Jauheliha", "weight": 10, "ingredients": ["jauhelihapaketti"] },
+      { "name": "Kebab", "weight": 2, "ingredients": ["kebablastu"] }
     ]
   },
   {
     "name": "Pinaattikeitto",
-    "weight": 2
+    "weight": 2,
+    "ingredients": ["pinaattikeitto", "kananmuna"]
   }
 ]
 ```
 
 ### Pelin logiikka
 
-1. Arvo pääruoka painotetulla satunnaisvalinnalla (`weight`).
-2. Jos ruoalla ei ole lapsia:
+1. Muodosta tämän vaiheen vaihtoehdoista osumapalkki, jossa jokaisen sektorin leveys perustuu `weight`-arvoon.
+2. Käyttäjä käynnistää arvontakoneen.
+3. Osoittimen sijainti valitsee pääruoan.
+4. Jos ruoalla ei ole lapsia:
 
-   * Näytä lopputulos.
-3. Jos ruoalla on lapsia:
+   * Lisää ruoka istuntoon.
+   * Lisää ruoan `ingredients` ostoslistaan.
+5. Jos ruoalla on lapsia:
 
    * Avaa toinen valintavaihe.
-   * Arvo alavaihtoehto sen omien painojen mukaan.
-4. Näytä lopullinen tulos esimerkiksi:
+   * Yhdistä lopuksi sekä ylätason että alavalinnan `ingredients`.
+6. Näytä lopullinen tulos esimerkiksi:
 
 ```text
 Makaronilaatikko → Jauheliha
 ```
 
+7. Anna käyttäjän pelata seuraava ruoka samaan istuntoon.
+8. Lopuksi käyttäjä voi kopioida yhdistetyn ostoslistan leikepöydälle muodossa, jossa jokainen raaka-aine on omalla rivillään ilman otsikoita.
+
 ### Käyttöliittymä
 
 * Yksi sivu (SPA).
-* Keskellä suuri "Heitä tikka" / "Spin" -painike.
+* Keskellä painotettu osumapalkki ja liikkuva osoitin.
 * Ensimmäinen näkymä valitsee pääruoan.
 * Toinen näkymä valitsee alavaihtoehdon tarvittaessa.
 * Lopputulos näytetään selkeästi.
-* Kevyt animaatio (ruletti tai pyörivä valitsin).
+* Istunnon ruoat ja ostoslista näkyvät sivupaneelissa.
+* Ostoslistan voi kopioida leikepöydälle.
 * Ei backendia.
 
 ### Tekniset vaatimukset

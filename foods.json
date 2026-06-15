@@ -2,94 +2,115 @@
   {
     "name": "Makaronilaatikko",
     "weight": 10,
+    "ingredients": ["makaroni", "muna", "maito", "juustoraaste"],
     "children": [
       {
         "name": "Jauheliha",
-        "weight": 10
+        "weight": 10,
+        "ingredients": ["jauhelihapaketti"]
       },
       {
         "name": "Kana",
-        "weight": 5
+        "weight": 5,
+        "ingredients": ["kanasuikale"]
       },
       {
         "name": "Kebab",
-        "weight": 2
+        "weight": 2,
+        "ingredients": ["kebablastu"]
       }
     ]
   },
   {
     "name": "Pinaattikeitto",
-    "weight": 2
+    "weight": 2,
+    "ingredients": ["pinaattikeitto", "kananmuna", "ruisleipä"]
   },
   {
     "name": "Tortillat",
     "weight": 7,
+    "ingredients": ["tortillaletut", "salsa", "salaatti", "kurkku", "juustoraaste"],
     "children": [
       {
         "name": "Kana",
-        "weight": 8
+        "weight": 8,
+        "ingredients": ["kanasuikale"]
       },
       {
         "name": "Nyhtökaura",
-        "weight": 4
+        "weight": 4,
+        "ingredients": ["nyhtökaura"]
       },
       {
         "name": "Papumuhennos",
-        "weight": 5
+        "weight": 5,
+        "ingredients": ["kidneypapu", "tomaattimurska"]
       }
     ]
   },
   {
     "name": "Pasta",
     "weight": 8,
+    "ingredients": ["pasta", "parmesaani", "salaattisekoitus"],
     "children": [
       {
         "name": "Tomaatti-mozzarella",
-        "weight": 6
+        "weight": 6,
+        "ingredients": ["tomaattimurska", "mozzarella"]
       },
       {
         "name": "Tonnikala",
-        "weight": 4
+        "weight": 4,
+        "ingredients": ["tonnikala", "kerma"]
       },
       {
         "name": "Carbonara",
-        "weight": 3
+        "weight": 3,
+        "ingredients": ["pekoni", "kananmuna"]
       }
     ]
   },
   {
     "name": "Riisikulho",
     "weight": 5,
+    "ingredients": ["riisi", "kurkku", "porkkana", "soijakastike"],
     "children": [
       {
         "name": "Teriyaki-kana",
-        "weight": 6
+        "weight": 6,
+        "ingredients": ["kanasuikale", "teriyakikastike"]
       },
       {
         "name": "Tofu",
-        "weight": 4
+        "weight": 4,
+        "ingredients": ["tofu"]
       },
       {
         "name": "Lohi",
-        "weight": 3
+        "weight": 3,
+        "ingredients": ["lohifilee"]
       }
     ]
   },
   {
     "name": "Uuniperunat",
     "weight": 4,
+    "ingredients": ["uuniperuna", "ranskankerma", "salaatti"],
     "children": [
       {
         "name": "Katkarapu",
-        "weight": 5
+        "weight": 5,
+        "ingredients": ["katkarapu"]
       },
       {
         "name": "Kinkku",
-        "weight": 5
+        "weight": 5,
+        "ingredients": ["kinkkusuikale"]
       },
       {
         "name": "Kasvistäyte",
-        "weight": 3
+        "weight": 3,
+        "ingredients": ["paprika", "maissi"]
       }
     ]
   }
