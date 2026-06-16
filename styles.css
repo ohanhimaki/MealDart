@@ -184,6 +184,16 @@ h1 {
   background: var(--gold);
 }
 
+@keyframes marker-spin {
+  0% { transform: translateX(-50%) rotate(0deg) scale(1); }
+  50% { transform: translateX(-50%) rotate(12deg) scale(1.02); }
+  100% { transform: translateX(-50%) rotate(0deg) scale(1); }
+}
+
+.aim-arena.is-aiming .target-marker span {
+  animation: marker-spin 700ms ease-in-out infinite;
+}
+
 .result-panel {
   min-height: 118px;
   padding: 16px 0 4px;
@@ -206,6 +216,19 @@ h1 {
   cursor: pointer;
   font-weight: 850;
   transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+/* Sticky quick-access play button */
+.sticky-play {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1200;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0 12px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(31, 41, 51, 0.18);
 }
 
 .primary-button {

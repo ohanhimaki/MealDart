@@ -1,7 +1,9 @@
 const GAME_CONFIG = {
   dataUrl: "foods.json",
   minRollMs: 1000,
-  maxRollMs: 5000
+  maxRollMs: 5000,
+  // Number of rolls an item is excluded after being selected (per session)
+  cooldownRolls: 1
 };
 
 const DEFAULT_FOODS = [
@@ -70,7 +72,9 @@ const state = {
   isRolling: false,
   markerPosition: 0,
   animationFrame: null,
-  roll: null
+  roll: null,
+  // map of name -> remainingCooldownRolls
+  disabledFoods: new Map()
 };
 
 const els = {
@@ -80,6 +84,7 @@ const els = {
   choicePath: document.querySelector("#choicePath"),
   optionList: document.querySelector("#optionList"),
   playButton: document.querySelector("#playButton"),
+  playButtonSticky: document.querySelector("#playButtonSticky"),
   resetButton: document.querySelector("#resetButton"),
   buttonText: document.querySelector("#buttonText"),
   arena: document.querySelector("#arena"),
@@ -90,6 +95,11 @@ const els = {
   copyButton: document.querySelector("#copyButton"),
   copyStatus: document.querySelector("#copyStatus")
 };
+
+// (Unlimited removals) No per-session removal limits.
+
+// optional UI controls
+els.clearDisabledButton = document.querySelector("#clearDisabledButton");
 
 async function init() {
   try {
@@ -163,12 +173,28 @@ function startRoll() {
   const targetPosition = Math.random() * 100;
   const fullPasses = Math.floor(randomBetween(3, 8));
 
+  // Decrease cooldown counters at the start of each roll
+  for (const [name, remaining] of Array.from(state.disabledFoods.entries())) {
+    const next = remaining - 1;
+    if (next > 0) state.disabledFoods.set(name, next);
+    else state.disabledFoods.delete(name);
+  }
+
+  // Determine which options should participate in this roll.
+  let optionsForRoll = state.currentOptions;
+  // For top-level selection, exclude disabled foods if possible
+  if (state.selectedPath.length === 0 && state.currentOptions.length > 0) {
+    const filtered = state.currentOptions.filter((o) => !(state.disabledFoods.get(o.name) > 0));
+    if (filtered.length > 0) optionsForRoll = filtered;
+  }
+
   state.isRolling = true;
   state.roll = {
     duration,
     startAt: 0,
     startPosition: state.markerPosition,
-    travel: fullPasses * 200 + targetPosition
+    travel: fullPasses * 200 + targetPosition,
+    options: optionsForRoll
   };
 
   els.arena.classList.add("is-aiming");
@@ -183,8 +209,7 @@ function finishRoll() {
   state.isRolling = false;
   window.cancelAnimationFrame(state.animationFrame);
   els.arena.classList.remove("is-aiming");
-
-  const selected = pickByMarker(state.currentOptions, state.markerPosition);
+  const selected = pickByMarker(state.roll && state.roll.options ? state.roll.options : state.currentOptions, state.markerPosition);
   state.selectedPath.push(selected);
 
   if (Array.isArray(selected.children) && selected.children.length > 0) {
@@ -201,6 +226,31 @@ function finishRoll() {
   }
 
   render(selected);
+}
+
+// Select an option immediately (user clicked it) — reuse finishRoll outcome without animation
+function selectOption(option) {
+  if (state.isRolling) return;
+  if (!option) return;
+  // If top-level and option is disabled via cooldown, ignore click
+  if (state.selectedPath.length === 0 && (state.disabledFoods.get(option.name) > 0)) return;
+
+  state.selectedPath.push(option);
+
+  if (Array.isArray(option.children) && option.children.length > 0) {
+    state.currentOptions = option.children;
+    state.markerPosition = 0;
+    els.targetMarker.style.left = "0%";
+    els.resultLabel.textContent = "Osuma";
+    els.resultText.textContent = option.name;
+  } else {
+    state.currentOptions = [];
+    addCurrentMeal();
+    els.resultLabel.textContent = "Lisätty listaan";
+    els.resultText.textContent = mealName(state.selectedPath);
+  }
+
+  render(option);
 }
 
 function animateRoll(timestamp = 0) {
@@ -247,6 +297,9 @@ function addCurrentMeal() {
     name: mealName(state.selectedPath),
     ingredients: collectIngredients(state.selectedPath)
   });
+  // Mark top-level meal with cooldown to reduce repeats
+  const top = state.selectedPath[0] && state.selectedPath[0].name;
+  if (top) state.disabledFoods.set(top, GAME_CONFIG.cooldownRolls);
 }
 
 function collectIngredients(path) {
@@ -281,6 +334,7 @@ function resetSession() {
   els.resultLabel.textContent = "Valmiina";
   els.resultText.textContent = "Käynnistä arvontakone.";
   els.copyStatus.textContent = "";
+  state.disabledFoods.clear();
   render();
 }
 
@@ -328,6 +382,7 @@ function combinedIngredients() {
   const ingredients = [];
 
   state.meals.forEach((meal) => {
+    if (meal.removed) return; // skip removed meals
     meal.ingredients.forEach((ingredient) => {
       const key = ingredient.toLocaleLowerCase("fi");
       if (!seen.has(key)) {
@@ -402,13 +457,18 @@ function renderTrack(highlightedOption) {
     return;
   }
 
-  const totalWeight = state.currentOptions.reduce((sum, option) => sum + option.weight, 0);
+  // If rolling and we have a filtered set for the current roll, render that set so the marker matches
+  const trackOptions = (state.isRolling && state.roll && state.roll.options) ? state.roll.options : state.currentOptions;
+  const totalWeight = trackOptions.reduce((sum, option) => sum + option.weight, 0);
 
-  state.currentOptions.forEach((option, index) => {
+  trackOptions.forEach((option, index) => {
     const segment = document.createElement("div");
     const chance = Math.round((option.weight / totalWeight) * 100);
 
     segment.className = "target-segment";
+    if (!state.isRolling && state.disabledFoods.get(option.name) > 0) {
+      segment.style.opacity = "0.45";
+    }
     segment.style.flexGrow = option.weight;
     segment.style.setProperty("--segment-color", segmentColor(index));
     segment.textContent = `${option.name} ${chance}%`;
@@ -416,6 +476,10 @@ function renderTrack(highlightedOption) {
     if (option === highlightedOption) {
       segment.classList.add("is-hit");
     }
+
+    // clicking a track segment selects it immediately
+    segment.style.cursor = "pointer";
+    segment.addEventListener("click", () => selectOption(option));
 
     els.targetTrack.append(segment);
   });
@@ -450,10 +514,44 @@ function renderOptions(highlightedOption) {
     name.textContent = option.name;
     weight.textContent = `${chance}%`;
 
-    item.append(name, weight);
+    // If we're at top-level, expose a disable toggle to remove from subsequent rolls in this session
+    if (state.selectedPath.length === 0) {
+      const toggle = document.createElement("input");
+      toggle.type = "checkbox";
+      toggle.className = "disable-toggle";
+      toggle.title = "Poista arvonnasta (istunnon ajaksi)";
+      toggle.checked = state.disabledFoods.get(option.name) > 0;
+      toggle.addEventListener("change", () => {
+        if (toggle.checked) state.disabledFoods.set(option.name, GAME_CONFIG.cooldownRolls);
+        else state.disabledFoods.delete(option.name);
+        render();
+      });
+      item.append(toggle, name, weight);
+    } else {
+      item.append(name, weight);
+    }
+    // Allow clicking the name to immediately select this option
+    name.style.cursor = "pointer";
+    name.addEventListener("click", () => selectOption(option));
     els.optionList.append(item);
   });
 }
+
+// Wire additional UI controls
+if (els.playButtonSticky) {
+  els.playButtonSticky.addEventListener("click", () => {
+    // Mirror primary button behaviour
+    els.playButton.click();
+  });
+}
+
+if (els.clearDisabledButton) {
+  els.clearDisabledButton.addEventListener("click", () => {
+    state.disabledFoods.clear();
+    render();
+  });
+}
+
 
 function renderSession() {
   renderMealList();
@@ -471,11 +569,52 @@ function renderMealList() {
     return;
   }
 
-  state.meals.forEach((meal) => {
+  state.meals.forEach((meal, idx) => {
     const item = document.createElement("li");
-    item.textContent = meal.name;
+    const left = document.createElement("div");
+    left.textContent = meal.name;
+    left.style.flex = "1";
+
+    const controls = document.createElement("div");
+    controls.style.display = "flex";
+    controls.style.gap = "8px";
+
+    const btn = document.createElement("button");
+    btn.className = "ghost-button";
+    if (meal.removed) {
+      item.style.opacity = "0.5";
+      btn.textContent = "Palauta";
+      btn.addEventListener("click", () => {
+        toggleRemoveMeal(idx);
+      });
+    } else {
+      btn.textContent = "Poista";
+      btn.addEventListener("click", () => {
+        toggleRemoveMeal(idx);
+      });
+    }
+
+    controls.appendChild(btn);
+    item.append(left, controls);
+    item.style.display = "flex";
+    item.style.alignItems = "center";
     els.mealList.append(item);
   });
+}
+
+function toggleRemoveMeal(index) {
+  const meal = state.meals[index];
+  if (!meal) return;
+
+  if (meal.removed) {
+    // restore
+    meal.removed = false;
+  } else {
+    // mark removed (unlimited)
+    meal.removed = true;
+  }
+
+  render();
 }
 
 function renderIngredientList() {
