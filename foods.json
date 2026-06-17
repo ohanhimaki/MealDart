@@ -33,11 +33,91 @@
     ]
   },
   {
-    "name": "Pinaattikeitto",
-    "weight": 2,
+    "name": "Lasagne",
+    "weight": 8,
     "ingredients": [
-      "pinaattikeitto",
-      "kananmuna"
+      "lasagnelevyt",
+      "maito",
+      "juustoraaste"
+    ],
+    "children": [
+      {
+        "name": "Jauheliha",
+        "weight": 5,
+        "ingredients": [
+          "jauhelihapaketti"
+        ]
+      },
+      {
+        "name": "Kana",
+        "weight": 2,
+        "ingredients": [
+          "kanasuikale"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pasta",
+    "weight": 8,
+    "ingredients": [
+      "pasta",
+      "kerma"
+    ],
+    "children": [
+      {
+        "name": "Kana",
+        "weight": 5,
+        "ingredients": [
+          "kanasuikale"
+        ]
+      },
+      {
+        "name": "Tonnikala",
+        "weight": 4,
+        "ingredients": [
+          "tonnikala"
+        ]
+      },
+      {
+        "name": "Carbonara",
+        "weight": 3,
+        "ingredients": [
+          "kinkkusuikale",
+          "kananmuna"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Riisi ja kastike",
+    "weight": 8,
+    "ingredients": [
+      "riisi",
+      "kerma"
+    ],
+    "children": [
+      {
+        "name": "Kana",
+        "weight": 5,
+        "ingredients": [
+          "kanasuikale"
+        ]
+      },
+      {
+        "name": "Jauheliha",
+        "weight": 4,
+        "ingredients": [
+          "jauhelihapaketti"
+        ]
+      },
+      {
+        "name": "Makkara",
+        "weight": 3,
+        "ingredients": [
+          "makkara"
+        ]
+      }
     ]
   },
   {
@@ -75,11 +155,227 @@
     ]
   },
   {
-    "name": "Pasta",
-    "weight": 8,
+    "name": "Nachopelti",
+    "weight": 5,
     "ingredients": [
-      "pasta",
-      "kerma"
+      "nachot",
+      "juustoraaste",
+      "salsa"
+    ],
+    "children": [
+      {
+        "name": "Jauheliha",
+        "weight": 5,
+        "ingredients": [
+          "jauhelihapaketti"
+        ]
+      },
+      {
+        "name": "Kana",
+        "weight": 4,
+        "ingredients": [
+          "kanasuikale"
+        ]
+      },
+      {
+        "name": "Kebab",
+        "weight": 3,
+        "ingredients": [
+          "kebablastu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ranskalaiset",
+    "weight": 6,
+    "ingredients": [
+      "ranskalaiset"
+    ],
+    "children": [
+      {
+        "name": "Kalapuikot",
+        "weight": 5,
+        "ingredients": [
+          "kalapuikot"
+        ]
+      },
+      {
+        "name": "Nugetit",
+        "weight": 5,
+        "ingredients": [
+          "nugetit"
+        ]
+      },
+      {
+        "name": "Nakit",
+        "weight": 4,
+        "ingredients": [
+          "nakit"
+        ]
+      },
+      {
+        "name": "Makkara",
+        "weight": 3,
+        "ingredients": [
+          "makkara"
+        ]
+      },
+      {
+        "name": "Kebab",
+        "weight": 2,
+        "ingredients": [
+          "kebablastu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Perunamuusi",
+    "weight": 7,
+    "ingredients": [
+      "perunamuusijauhe",
+      "maito"
+    ],
+    "children": [
+      {
+        "name": "Nakit",
+        "weight": 5,
+        "ingredients": [
+          "nakit"
+        ]
+      },
+      {
+        "name": "Lihapullat",
+        "weight": 5,
+        "ingredients": [
+          "lihapullat"
+        ]
+      },
+      {
+        "name": "Makkara",
+        "weight": 4,
+        "ingredients": [
+          "makkara"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pizza",
+    "weight": 5,
+    "children": [
+      {
+        "name": "Kotona",
+        "weight": 3,
+        "ingredients": [
+          "pizzapohja",
+          "tomaattikastike",
+          "juusto"
+        ]
+      },
+      {
+        "name": "Tilaa",
+        "weight": 2,
+        "ingredients": []
+      }
+    ]
+  },
+  {
+    "name": "Hampurilaiset",
+    "weight": 5,
+    "ingredients": [
+      "hampurilaissämpylät",
+      "salaatti",
+      "juusto",
+      "kurkku"
+    ],
+    "children": [
+      {
+        "name": "Jauhelihapihvi",
+        "weight": 5,
+        "ingredients": [
+          "jauheliha"
+        ]
+      },
+      {
+        "name": "Kana",
+        "weight": 3,
+        "ingredients": [
+          "kanapihvi"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lämpimät voileivät",
+    "weight": 4,
+    "ingredients": [
+      "paahtoleipä",
+      "juusto"
+    ],
+    "children": [
+      {
+        "name": "Kinkku",
+        "weight": 5,
+        "ingredients": [
+          "kinkkusuikale"
+        ]
+      },
+      {
+        "name": "Tonnikala",
+        "weight": 3,
+        "ingredients": [
+          "tonnikala"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pinaattikeitto",
+    "weight": 2,
+    "ingredients": [
+      "pinaattikeitto",
+      "kananmuna"
+    ]
+  },
+  {
+    "name": "Keitto",
+    "weight": 4,
+    "children": [
+      {
+        "name": "Lohikeitto",
+        "weight": 4,
+        "ingredients": [
+          "lohi",
+          "peruna",
+          "kerma"
+        ]
+      },
+      {
+        "name": "Jauhelihakeitto",
+        "weight": 3,
+        "ingredients": [
+          "jauheliha",
+          "peruna"
+        ]
+      },
+      {
+        "name": "Kanakeitto",
+        "weight": 3,
+        "ingredients": [
+          "kanasuikale",
+          "peruna"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wokki",
+    "weight": 4,
+    "ingredients": [
+      "wokvihannekset",
+      "nuudelit"
     ],
     "children": [
       {
@@ -90,18 +386,10 @@
         ]
       },
       {
-        "name": "Tonnikala",
-        "weight": 4,
+        "name": "Kebab",
+        "weight": 2,
         "ingredients": [
-          "tonnikala"
-        ]
-      },
-      {
-        "name": "Carbonara",
-        "weight": 3,
-        "ingredients": [
-          "kinkkusuikale",
-          "kananmuna"
+          "kebablastu"
         ]
       }
     ]
